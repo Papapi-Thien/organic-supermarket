@@ -1,0 +1,21 @@
+* text=auto
+
+# Giữ chuẩn xuống dòng LF để script chạy mượt trên Ubuntu CloudFly VPS và macOS
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.vue text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.csv text eol=lf
+*.env.example text eol=lf
+
+# Script riêng cho Windows
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

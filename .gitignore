@@ -1,0 +1,42 @@
+# Biến môi trường & khóa bí mật (tuyệt đối không đưa lên Git)
+.env
+.env.*
+!.env.example
+frontend/.env.local
+frontend/.env.production.local
+backend/.env
+backend/.env.local
+backend/.env.prod
+
+# Python / Backend
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.local
+
+# Cơ sở dữ liệu tạm cục bộ
+*.db
+*.sqlite
+*.sqlite3
+
+# Thư mục làm việc tạm & IDE / OS
+temp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
