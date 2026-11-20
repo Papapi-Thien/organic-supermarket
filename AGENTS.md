@@ -25,7 +25,7 @@ Tệp này là điểm vào quy chuẩn duy nhất cho mọi AI Agent (Antigravi
 ## 2. Ba Luật Vàng làm việc an toàn ("Harness Lite")
 
 1. **Báo kế hoạch ngắn trước khi sửa code (Plan Gate):**
-   - Luôn giao tiếp bằng **tiếng Việt** rõ ràng, giải thích theo ngôn ngữ nghiệp vụ (dễ hiểu cho người mới).
+   - Luôn giao tiếp bằng **tiếng Việt** rõ ràng, giải thích theo ngôn ngữ nghiệp vụ (dễ hiểu cho người mới). Khi viết lời giải thích và các tệp tài liệu (`PRD.md`, `NOTES.md`, `README.md`), dùng câu chữ tự nhiên gần gũi với chủ cửa hàng, tránh lạm dụng dấu gạch ngang dài (`—`), tránh văn dịch thô và câu khẩu hiệu sáo rỗng.
    - Trước khi chỉnh sửa mã nguồn, trình bày kế hoạch ngắn gọn **3–5 gạch đầu dòng** (sửa/tạo tệp nào, làm gì) và **chờ người dùng xác nhận** mới thực thi. *(Ngoại lệ: Khi đang triển khai theo một Implementation Plan / Hardened Plan đã được người dùng phê duyệt rõ ràng trước đó, cổng xác nhận này coi như đã được thỏa mãn — chỉ dừng hỏi lại nếu phát sinh thay đổi vượt phạm vi đã duyệt.)*
    - Làm theo **lát cắt nhỏ**; sau mỗi bước sửa, nêu rõ **1–3 bước kiểm chứng cụ thể** để người dùng tự kiểm tra ngay.
 2. **Không tự lưu mốc Git hoặc phá hủy dữ liệu:**

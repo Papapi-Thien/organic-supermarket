@@ -79,6 +79,9 @@ description: >-
   - Mọi phép cộng/trừ doanh thu, tốc độ bán 7–30 ngày, số ngày tồn còn lại phải do **Python/SQL tính sẵn** trước khi gửi cho LLM (không bắt LLM tự nhẩm toán).
   - Ép khuôn phản hồi JSON và xác thực bằng schema **`Pydantic`**, sau đó chạy **hậu kiểm Python** (mã SKU phải tồn tại trong DB, `% giảm giá` hoặc giá combo không thấp hơn ngưỡng sàn).
   - Lưu kết quả vào bảng `suggestions` ở trạng thái **`'Chờ duyệt'`**, chỉ áp dụng sau khi Chủ cửa hàng bấm `Phê duyệt`.
+- **Chuẩn ngôn từ cho Email cảnh báo, lỗi nghiệp vụ & đề xuất AI:**
+  - Tiêu đề/nội dung Email `07:00`, lý do đề xuất giảm giá/combo từ LLM và thông báo lỗi nghiệp vụ (`detail`) phải viết bằng tiếng Việt trực tiếp cho chủ cửa hàng, dẫn đúng số liệu thật do Python tính sẵn.
+  - **Không** dùng dấu gạch ngang dài (`—`), câu mở đầu rào đón kiểu chào hàng hay thuật ngữ kỹ thuật nội bộ trong nội dung gửi ra người dùng cuối.
 
 ---
 

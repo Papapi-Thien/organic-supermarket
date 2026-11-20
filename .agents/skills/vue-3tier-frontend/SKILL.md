@@ -47,6 +47,10 @@ description: >-
   - `500` hoặc lỗi mất kết nối mạng: Hiển thị thông báo thân thiện và gợi ý thử lại sau.
 - **Luồng Con người phê duyệt (AI Suggestions):**
   - Mọi đề xuất AI (giảm giá lô cận date, dự báo nhập hàng, gợi ý combo) phải hiển thị rõ trạng thái `'Chờ duyệt'`, lý do đề xuất, số liệu tham chiếu và các nút **`Phê duyệt` / `Chỉnh sửa` / `Từ chối`** dành riêng cho Chủ cửa hàng.
+- **Chuẩn ngôn ngữ giao diện tiếng Việt (UX Copy):**
+  - Nút bấm dùng động từ trực tiếp, rõ hành động (ví dụ: `Đặt hàng`, `Lưu lô mới`, `Phê duyệt`, `Xuất CSV`), không dùng khẩu hiệu tiếp thị sáo rỗng hay câu giật tít.
+  - Màn hình chào mừng, trạng thái trống (`empty`), nhãn cảnh báo và thông báo lỗi viết ngắn gọn bằng tiếng Việt đời thường, **không** dùng dấu gạch ngang dài (`—`), **không** nhồi emoji thừa và **không** dịch thô thuật ngữ kỹ thuật ra màn hình khách hàng.
+  - Giữ đúng tên gọi vai trò, trạng thái đơn hàng và phân hệ đã chốt trong `PRD.md`.
 
 ---
 
