@@ -1,0 +1,124 @@
+name: Deploy Backend to CloudFly VPS
+
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - '!backend/tests/**'
+      - '!backend/requirements-dev.txt'
+      - '!backend/.env.example'
+      - 'deploy/vps/**'
+      - '.github/workflows/deploy-backend-vps.yml'
+
+concurrency:
+  group: deploy-backend-vps-main
+  cancel-in-progress: false
+
+jobs:
+  deploy-backend:
+    name: Deploy FastAPI Backend via SSH
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy on CloudFly VPS over SSH
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          VPS_APP_DIR: ${{ secrets.VPS_APP_DIR }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          command_timeout: 10m
+          envs: VPS_APP_DIR
+          script_stop: true
+          script: |
+            set -euo pipefail
+            test -n "${VPS_APP_DIR:-}" && test -d "$VPS_APP_DIR"
+            cd "$VPS_APP_DIR"
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+            bash deploy/vps/deploy-backend.sh
+
+      - name: Verify Public Liveness and Loopback Readiness Boundary
+        env:
+          PUBLIC_API_BASE_URL: ${{ vars.PUBLIC_API_BASE_URL || secrets.PUBLIC_API_BASE_URL }}
+        run: |
+          set -euo pipefail
+          BASE="${PUBLIC_API_BASE_URL:-}"
+          while [ "${BASE%/}" != "$BASE" ]; do
+            BASE="${BASE%/}"
+          done
+
+          if [ -z "$BASE" ]; then
+            echo "Chưa cấu hình PUBLIC_API_BASE_URL, bỏ qua bước kiểm tra công khai."
+            exit 0
+          fi
+
+          live_ok=0
+          for attempt in 1 2 3; do
+            curl_exit=0
+            live_resp="$(curl --silent --show-error --max-time 10 -w $'\n%{http_code}' "${BASE}/api/v1/health/live")" || curl_exit=$?
+            if [ "$curl_exit" -eq 0 ]; then
+              live_code="${live_resp##*$'\n'}"
+              live_body="${live_resp%$'\n'*}"
+              if [ "$live_code" = "200" ]; then
+                json_ok=0
+                printf '%s' "$live_body" | python3 -c '
+          import json, sys
+          try:
+              data = json.load(sys.stdin)
+          except Exception:
+              sys.exit(1)
+          ok = (
+              isinstance(data, dict)
+              and data.get("success") is True
+              and isinstance(data.get("data"), dict)
+              and data.get("data", {}).get("status") == "healthy"
+          )
+          sys.exit(0 if ok else 1)
+          ' || json_ok=$?
+                if [ "$json_ok" -eq 0 ]; then
+                  live_ok=1
+                  break
+                fi
+              fi
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+
+          if [ "$live_ok" -ne 1 ]; then
+            echo "Kiểm tra công khai GET ${BASE}/api/v1/health/live thất bại sau 3 lần thử." >&2
+            exit 1
+          fi
+
+          ready_ok=0
+          for attempt in 1 2 3; do
+            curl_exit=0
+            ready_code="$(curl --silent --output /dev/null --show-error --max-time 10 -w '%{http_code}' "${BASE}/api/v1/health/ready")" || curl_exit=$?
+            if [ "$curl_exit" -eq 0 ]; then
+              if [ "$ready_code" = "200" ]; then
+                echo "Lỗi ranh giới bảo mật: GET ${BASE}/api/v1/health/ready trả HTTP 200 ra Internet." >&2
+                exit 1
+              fi
+              if [ "$ready_code" = "403" ] || [ "$ready_code" = "404" ]; then
+                ready_ok=1
+                break
+              fi
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 3
+            fi
+          done
+
+          if [ "$ready_ok" -ne 1 ]; then
+            echo "Kiểm tra ranh giới GET ${BASE}/api/v1/health/ready không trả mã 403 hoặc 404 như kỳ vọng." >&2
+            exit 1
+          fi
+
+          echo "Kiểm tra công khai thành công: /api/v1/health/live trả 200 healthy và /api/v1/health/ready được khóa nội bộ."

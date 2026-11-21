@@ -1,0 +1,89 @@
+sku,name,category,unit,price,lot_code,quantity,received_at,expires_at
+ORG-RAU-001,Cải bó xôi hữu cơ Đà Lạt,Rau ăn lá,gói 300g,38000,LOT-ORG-001,12,2026-11-17,2026-11-22
+ORG-RAU-001,Cải bó xôi hữu cơ Đà Lạt,Rau ăn lá,gói 300g,38000,LOT-ORG-002,25,2026-11-20,2026-11-29
+ORG-RAU-002,Cải ngọt hữu cơ,Rau ăn lá,gói 300g,28000,LOT-ORG-003,15,2026-11-17,2026-11-22
+ORG-RAU-002,Cải ngọt hữu cơ,Rau ăn lá,gói 300g,28000,LOT-ORG-004,28,2026-11-20,2026-11-30
+ORG-RAU-003,Cải thìa hữu cơ,Rau ăn lá,gói 300g,29000,LOT-ORG-005,10,2026-11-18,2026-11-23
+ORG-RAU-003,Cải thìa hữu cơ,Rau ăn lá,gói 300g,29000,LOT-ORG-006,24,2026-11-20,2026-11-29
+ORG-RAU-004,Xà lách lô lô xanh hữu cơ,Rau ăn lá,gói 250g,35000,LOT-ORG-007,14,2026-11-18,2026-11-23
+ORG-RAU-004,Xà lách lô lô xanh hữu cơ,Rau ăn lá,gói 250g,35000,LOT-ORG-008,22,2026-11-20,2026-11-30
+ORG-RAU-005,Xà lách romaine hữu cơ,Rau ăn lá,gói 250g,39000,LOT-ORG-009,9,2026-11-18,2026-11-24
+ORG-RAU-005,Xà lách romaine hữu cơ,Rau ăn lá,gói 250g,39000,LOT-ORG-010,20,2026-11-20,2026-12-01
+ORG-RAU-006,Rau muống cạn hữu cơ,Rau ăn lá,gói 300g,26000,LOT-ORG-011,18,2026-11-18,2026-11-24
+ORG-RAU-006,Rau muống cạn hữu cơ,Rau ăn lá,gói 300g,26000,LOT-ORG-012,30,2026-11-20,2026-11-29
+ORG-CUQ-001,Cà rốt baby hữu cơ Đà Lạt,Củ quả hữu cơ,gói 500g,42000,LOT-ORG-013,16,2026-11-14,2026-11-22
+ORG-CUQ-001,Cà rốt baby hữu cơ Đà Lạt,Củ quả hữu cơ,gói 500g,42000,LOT-ORG-014,32,2026-11-19,2026-12-05
+ORG-CUQ-002,Khoai lang mật hữu cơ,Củ quả hữu cơ,kg,55000,LOT-ORG-015,20,2026-11-11,2026-11-23
+ORG-CUQ-002,Khoai lang mật hữu cơ,Củ quả hữu cơ,kg,55000,LOT-ORG-016,40,2026-11-19,2026-12-12
+ORG-TRA-001,Chuối già Nam Mỹ hữu cơ,Trái cây theo mùa,nải 1kg,48000,LOT-ORG-017,11,2026-11-15,2026-11-22
+ORG-TRA-001,Chuối già Nam Mỹ hữu cơ,Trái cây theo mùa,nải 1kg,48000,LOT-ORG-018,26,2026-11-20,2026-12-01
+ORG-TRA-010,Bơ sáp Đắk Lắk hữu cơ,Trái cây theo mùa,kg,88000,LOT-ORG-019,8,2026-11-16,2026-11-23
+ORG-TRA-010,Bơ sáp Đắk Lắk hữu cơ,Trái cây theo mùa,kg,88000,LOT-ORG-020,18,2026-11-20,2026-11-30
+ORG-RAU-007,Rau mồng tơi hữu cơ,Rau ăn lá,gói 300g,27000,LOT-ORG-021,16,2026-11-18,2026-11-25
+ORG-RAU-007,Rau mồng tơi hữu cơ,Rau ăn lá,gói 300g,27000,LOT-ORG-022,26,2026-11-20,2026-11-30
+ORG-RAU-008,Rau ngót hữu cơ,Rau ăn lá,gói 250g,32000,LOT-ORG-023,14,2026-11-18,2026-11-26
+ORG-RAU-008,Rau ngót hữu cơ,Rau ăn lá,gói 250g,32000,LOT-ORG-024,24,2026-11-20,2026-12-01
+ORG-CUQ-003,Khoai tây vàng hữu cơ,Củ quả hữu cơ,kg,58000,LOT-ORG-025,22,2026-11-12,2026-11-26
+ORG-CUQ-003,Khoai tây vàng hữu cơ,Củ quả hữu cơ,kg,58000,LOT-ORG-026,35,2026-11-19,2026-12-15
+ORG-TRA-002,Cam sành canh tác tự nhiên,Trái cây theo mùa,kg,59000,LOT-ORG-027,19,2026-11-13,2026-11-27
+ORG-TRA-002,Cam sành canh tác tự nhiên,Trái cây theo mùa,kg,59000,LOT-ORG-028,30,2026-11-19,2026-12-07
+ORG-SUA-002,Sữa yến mạch nguyên chất hữu cơ,Sữa hạt và Đồ uống,hộp 1L,86000,LOT-ORG-029,12,2026-11-16,2026-11-25
+ORG-SUA-002,Sữa yến mạch nguyên chất hữu cơ,Sữa hạt và Đồ uống,hộp 1L,86000,LOT-ORG-030,25,2026-11-20,2026-12-03
+ORG-SUA-003,Sữa đậu nành tươi nấu chậm,Sữa hạt và Đồ uống,chai 350ml,32000,LOT-ORG-031,10,2026-11-16,2026-11-27
+ORG-SUA-003,Sữa đậu nành tươi nấu chậm,Sữa hạt và Đồ uống,chai 350ml,32000,LOT-ORG-032,22,2026-11-20,2026-12-05
+ORG-RAU-009,Cải xoăn kale hữu cơ,Rau ăn lá,gói 250g,45000,LOT-ORG-033,0,2026-11-16,2026-11-22
+ORG-RAU-009,Cải xoăn kale hữu cơ,Rau ăn lá,gói 250g,45000,LOT-ORG-034,20,2026-11-20,2026-12-01
+ORG-RAU-010,Rau dền đỏ hữu cơ,Rau ăn lá,gói 300g,28000,LOT-ORG-035,0,2026-11-16,2026-11-23
+ORG-RAU-010,Rau dền đỏ hữu cơ,Rau ăn lá,gói 300g,28000,LOT-ORG-036,24,2026-11-20,2026-11-30
+ORG-SUA-004,Sữa hạt điều mè đen thanh trùng,Sữa hạt và Đồ uống,chai 350ml,38000,LOT-ORG-037,0,2026-11-15,2026-11-23
+ORG-SUA-004,Sữa hạt điều mè đen thanh trùng,Sữa hạt và Đồ uống,chai 350ml,38000,LOT-ORG-038,28,2026-11-20,2026-12-02
+ORG-SUA-008,Trà kombucha dâu tằm Đà Lạt,Sữa hạt và Đồ uống,chai 300ml,56000,LOT-ORG-039,0,2026-11-14,2026-11-24
+ORG-SUA-008,Trà kombucha dâu tằm Đà Lạt,Sữa hạt và Đồ uống,chai 300ml,56000,LOT-ORG-040,22,2026-11-20,2026-12-05
+ORG-RAU-011,Cải bẹ xanh hữu cơ,Rau ăn lá,gói 300g,29000,LOT-ORG-041,17,2026-11-17,2026-11-23
+ORG-RAU-012,Rau tần ô hữu cơ,Rau ăn lá,gói 250g,31000,LOT-ORG-042,13,2026-11-17,2026-11-24
+ORG-CUQ-005,Cà chua bi hữu cơ,Củ quả hữu cơ,hộp 300g,44000,LOT-ORG-043,14,2026-11-15,2026-11-24
+ORG-TRA-009,Dâu tây giống Nhật Đà Lạt,Trái cây theo mùa,hộp 250g,145000,LOT-ORG-044,9,2026-11-16,2026-11-24
+ORG-CUQ-006,Dưa leo baby hữu cơ,Củ quả hữu cơ,gói 500g,38000,LOT-ORG-045,18,2026-11-15,2026-11-25
+ORG-CUQ-007,Bông cải xanh hữu cơ,Củ quả hữu cơ,gói 400g,59000,LOT-ORG-046,15,2026-11-15,2026-11-25
+ORG-CUQ-008,Củ dền đỏ hữu cơ,Củ quả hữu cơ,gói 500g,40000,LOT-ORG-047,21,2026-11-14,2026-11-25
+ORG-CUQ-010,Đậu cô ve hữu cơ,Củ quả hữu cơ,gói 300g,36000,LOT-ORG-048,16,2026-11-15,2026-11-26
+ORG-CUQ-011,Bí ngòi xanh hữu cơ,Củ quả hữu cơ,gói 500g,43000,LOT-ORG-049,20,2026-11-15,2026-11-26
+ORG-CUQ-012,Su su non hữu cơ,Củ quả hữu cơ,gói 500g,34000,LOT-ORG-050,25,2026-11-14,2026-11-26
+ORG-TRA-004,Đu đủ ruột đỏ hữu cơ,Trái cây theo mùa,kg,45000,LOT-ORG-051,18,2026-11-15,2026-11-27
+ORG-TRA-006,Thanh long ruột đỏ hữu cơ,Trái cây theo mùa,kg,52000,LOT-ORG-052,12,2026-11-15,2026-11-27
+ORG-TRA-008,Ổi nữ hoàng hữu cơ,Trái cây theo mùa,kg,49000,LOT-ORG-053,15,2026-11-14,2026-11-28
+ORG-SUA-005,Sữa hạt sen lá dứa thanh trùng,Sữa hạt và Đồ uống,chai 350ml,36000,LOT-ORG-054,14,2026-11-16,2026-11-28
+ORG-SUA-006,Nước dừa tươi đóng chai hữu cơ,Sữa hạt và Đồ uống,chai 330ml,34000,LOT-ORG-055,16,2026-11-16,2026-11-28
+ORG-SUA-009,Nước ép cần tây táo xanh lạnh,Sữa hạt và Đồ uống,chai 300ml,48000,LOT-ORG-056,19,2026-11-15,2026-11-28
+ORG-CUQ-004,Bí đỏ hồ lô hữu cơ,Củ quả hữu cơ,kg,46000,LOT-ORG-057,28,2026-11-16,2026-12-09
+ORG-CUQ-009,Ớt chuông ba màu hữu cơ,Củ quả hữu cơ,gói 400g,65000,LOT-ORG-058,24,2026-11-17,2026-12-06
+ORG-TRA-003,Bưởi da xanh hữu cơ Bến Tre,Trái cây theo mùa,trái 1.2kg,95000,LOT-ORG-059,18,2026-11-16,2026-12-11
+ORG-TRA-005,Xoài cát Hòa Lộc hữu cơ,Trái cây theo mùa,kg,115000,LOT-ORG-060,22,2026-11-17,2026-12-07
+ORG-TRA-007,Dưa lưới hoàng kim hữu cơ,Trái cây theo mùa,trái 1.4kg,135000,LOT-ORG-061,16,2026-11-17,2026-12-05
+ORG-TRA-011,Chanh dây tím hữu cơ,Trái cây theo mùa,gói 500g,42000,LOT-ORG-062,25,2026-11-18,2026-12-03
+ORG-TRA-012,Táo Ninh Thuận canh tác sạch,Trái cây theo mùa,kg,68000,LOT-ORG-063,30,2026-11-17,2026-12-09
+ORG-HAT-001,Gạo lứt huyết rồng hữu cơ,Ngũ cốc và Hạt,túi 1kg,75000,LOT-ORG-064,35,2026-11-06,2027-02-19
+ORG-HAT-002,Gạo ST25 hữu cơ,Ngũ cốc và Hạt,túi 2kg,165000,LOT-ORG-065,28,2026-11-09,2027-03-21
+ORG-HAT-003,Yến mạch cán dẹt hữu cơ,Ngũ cốc và Hạt,gói 500g,82000,LOT-ORG-066,32,2026-11-07,2027-03-06
+ORG-HAT-004,Hạt điều rang mộc Bình Phước,Ngũ cốc và Hạt,hũ 250g,125000,LOT-ORG-067,24,2026-11-03,2027-02-24
+ORG-HAT-005,Hạt hạnh nhân nguyên vị hữu cơ,Ngũ cốc và Hạt,gói 250g,148000,LOT-ORG-068,20,2026-11-01,2027-03-11
+ORG-HAT-006,Hạt óc chó vàng hữu cơ,Ngũ cốc và Hạt,gói 250g,155000,LOT-ORG-069,18,2026-11-01,2027-03-01
+ORG-HAT-007,Hạt chia đen hữu cơ,Ngũ cốc và Hạt,gói 250g,118000,LOT-ORG-070,26,2026-10-30,2027-03-31
+ORG-HAT-008,Đậu xanh nguyên vỏ hữu cơ,Ngũ cốc và Hạt,gói 500g,58000,LOT-ORG-071,34,2026-11-05,2027-02-14
+ORG-HAT-009,Đậu đen xanh lòng hữu cơ,Ngũ cốc và Hạt,gói 500g,62000,LOT-ORG-072,30,2026-11-05,2027-02-19
+ORG-HAT-010,Đậu đỏ hạt nhỏ hữu cơ,Ngũ cốc và Hạt,gói 500g,60000,LOT-ORG-073,28,2026-11-05,2027-02-21
+ORG-HAT-011,Hạt bí xanh tách vỏ hữu cơ,Ngũ cốc và Hạt,gói 250g,112000,LOT-ORG-074,22,2026-11-03,2027-02-17
+ORG-SUA-001,Sữa hạnh nhân không đường hữu cơ,Sữa hạt và Đồ uống,hộp 1L,89000,LOT-ORG-075,36,2026-11-06,2027-02-04
+ORG-SUA-007,Trà kombucha gừng chanh lên men,Sữa hạt và Đồ uống,chai 300ml,54000,LOT-ORG-076,40,2026-11-01,2027-01-20
+ORG-SUA-010,Trà gạo lứt đậu đen túi lọc,Sữa hạt và Đồ uống,hộp 20 gói,72000,LOT-ORG-077,26,2026-11-09,2027-01-05
+ORG-SUA-011,Bột ca cao nguyên chất Đắk Lắk,Sữa hạt và Đồ uống,hộp 250g,128000,LOT-ORG-078,30,2026-11-09,2027-01-10
+ORG-GIA-001,Muối biển hầm niêu đất Phú Yên,Gia vị tự nhiên,hũ 300g,45000,LOT-ORG-079,28,2026-10-27,2027-04-20
+ORG-GIA-002,Đường thốt nốt tán nhuyễn An Giang,Gia vị tự nhiên,hũ 400g,68000,LOT-ORG-080,24,2026-10-27,2027-04-10
+ORG-GIA-003,Nước mắm nhĩ cá cơm Phú Quốc,Gia vị tự nhiên,chai 500ml,138000,LOT-ORG-081,32,2026-10-22,2027-04-30
+ORG-GIA-004,Nước tương lên men tự nhiên,Gia vị tự nhiên,chai 500ml,85000,LOT-ORG-082,22,2026-11-01,2027-04-05
+ORG-GIA-005,Dầu mè đen ép lạnh nguyên chất,Gia vị tự nhiên,chai 250ml,142000,LOT-ORG-083,26,2026-10-30,2027-04-15
+ORG-GIA-006,Dầu lạc ép lạnh Quảng Nam,Gia vị tự nhiên,chai 500ml,118000,LOT-ORG-084,24,2026-10-24,2027-05-15
+ORG-GIA-007,Tiêu đen chín cây Gia Lai,Gia vị tự nhiên,hũ 100g,64000,LOT-ORG-085,19,2026-10-28,2027-03-26
+ORG-GIA-008,Tinh bột nghệ vàng nguyên chất,Gia vị tự nhiên,hũ 200g,135000,LOT-ORG-086,21,2026-10-28,2027-03-31
+ORG-GIA-009,Mật ong hoa cà phê Tây Nguyên,Gia vị tự nhiên,chai 500ml,165000,LOT-ORG-087,25,2026-10-22,2027-05-05
+ORG-GIA-010,Giấm táo lên men tự nhiên,Gia vị tự nhiên,chai 500ml,96000,LOT-ORG-088,20,2026-10-22,2027-05-20

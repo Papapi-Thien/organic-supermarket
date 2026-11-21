@@ -1,0 +1,26 @@
+[project]
+name = "organic-store-backend"
+version = "0.1.0"
+description = "Starter 3-tier FastAPI backend for organic store management"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers --tb=short"
+markers = [
+    "unit: kiểm thử đơn vị độc lập không cần CSDL thật",
+    "integration: kiểm thử tích hợp giữa nhiều thành phần",
+    "postgres: kiểm thử cần CSDL PostgreSQL trống qua TEST_DATABASE_URL",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]
