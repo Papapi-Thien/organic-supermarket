@@ -15,7 +15,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.config import get_settings  # noqa: E402
 from app.database import normalize_database_url  # noqa: E402
-from app.models import AppMetadata, Base  # noqa: E402, F401
+from app.models import AppMetadata, Base, Lot, Product  # noqa: E402, F401
 
 OFFLINE_FALLBACK_URL = "postgresql+psycopg://offline:offline@localhost:5432/postgres"
 

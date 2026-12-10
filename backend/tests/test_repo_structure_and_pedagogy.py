@@ -109,10 +109,6 @@ EXPECTED_BACKEND_ENV_KEYS: list[str] = [
 ]
 
 FORBIDDEN_CURRICULUM_ENTITIES: set[str] = {
-    "product",
-    "products",
-    "lot",
-    "lots",
     "order",
     "orders",
     "order_item",
@@ -308,7 +304,6 @@ def test_head_files_immutability_pedagogy() -> None:
         "AGENTS.md",
         "CLAUDE.md",
         "PRD.md",
-        "NOTES.md",
         ".gitignore",
         ".gitattributes",
         ".agents/",

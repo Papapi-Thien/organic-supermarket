@@ -8,13 +8,35 @@ from app.schemas.common import (
     HealthReadyData,
     HealthReadyResponse,
 )
+from app.schemas.lot import (
+    ExpiryStatusLiteral,
+    LotCounts,
+    LotCreate,
+    LotCreateResponse,
+    LotListData,
+    LotListResponse,
+    LotOut,
+    LotStatusFilterLiteral,
+    ProductOptionListResponse,
+    ProductOptionOut,
+)
 
 __all__ = [
     "ErrorResponse",
+    "ExpiryStatusLiteral",
     "HealthLiveData",
     "HealthLiveResponse",
     "HealthReadyData",
     "HealthReadyResponse",
+    "LotCounts",
+    "LotCreate",
+    "LotCreateResponse",
+    "LotListData",
+    "LotListResponse",
+    "LotOut",
+    "LotStatusFilterLiteral",
+    "ProductOptionListResponse",
+    "ProductOptionOut",
     "RoleLiteral",
     "TokenPrincipal",
 ]
