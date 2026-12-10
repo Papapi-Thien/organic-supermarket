@@ -1,12 +1,18 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { setUnauthorizedHandler } from "../api/client.js";
 import HomeView from "../views/HomeView.vue";
+import LotsView from "../views/LotsView.vue";
 
 const routes = [
   {
     path: "/",
     name: "home",
     component: HomeView,
+  },
+  {
+    path: "/lots",
+    name: "lots",
+    component: LotsView,
   },
 ];
 
@@ -15,9 +21,8 @@ const router = createRouter({
   routes,
 });
 
-// Ở khung khởi đầu Buổi 2 chưa có màn hình đăng nhập (/login sẽ mở từ Buổi 4).
-// Nếu route đích đã được đăng ký thì chuyển thẳng tới đó, còn ở Buổi 2 thì
-// quay về trang chủ kèm cờ thông báo để tránh lỗi 404 hoặc màn hình trắng.
+// Nếu route đích (/login) đã được đăng ký thì chuyển thẳng tới đó,
+// còn khi chưa dựng màn hình đăng nhập thì quay về trang chủ kèm cờ thông báo.
 setUnauthorizedHandler(({ redirectTo }) => {
   const targetPath = redirectTo || "/login";
   const hasLoginRoute = router

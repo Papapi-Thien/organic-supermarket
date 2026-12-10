@@ -279,6 +279,35 @@ export function fetchHealthLive() {
   return apiRequest("/api/v1/health/live", { method: "GET" });
 }
 
+export function fetchLots({ search = "", status = "all" } = {}) {
+  const params = new URLSearchParams();
+  const trimmedSearch = typeof search === "string" ? search.trim() : "";
+  if (trimmedSearch) {
+    params.set("search", trimmedSearch);
+  }
+  if (status && status !== "all") {
+    params.set("status", status);
+  }
+  const query = params.toString();
+  const path = query ? `/api/v1/lots?${query}` : "/api/v1/lots";
+  return apiRequest(path, { method: "GET" });
+}
+
+export function createLot({ sku, quantity, expires_at }) {
+  return apiRequest("/api/v1/lots", {
+    method: "POST",
+    body: JSON.stringify({
+      sku,
+      quantity,
+      expires_at,
+    }),
+  });
+}
+
+export function fetchProductOptions() {
+  return apiRequest("/api/v1/products", { method: "GET" });
+}
+
 function toFriendlyProbeErrorMessage(error) {
   if (error && typeof error.status === "number" && typeof error.message === "string" && error.message.trim() !== "") {
     return error.message.trim();
