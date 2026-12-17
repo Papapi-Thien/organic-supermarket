@@ -6,6 +6,7 @@ import {
   fetchProductOptions,
 } from "../api/client.js";
 import AppHeader from "../components/AppHeader.vue";
+import CsvExportCard from "../components/CsvExportCard.vue";
 import CsvImportCard from "../components/CsvImportCard.vue";
 import LotFormCard from "../components/LotFormCard.vue";
 import LotTableCard from "../components/LotTableCard.vue";
@@ -216,6 +217,8 @@ onBeforeUnmount(() => {
         />
 
         <CsvImportCard @imported="handleCsvImported" />
+
+        <CsvExportCard :server-today="serverToday" />
 
         <LotTableCard
           :items="items"

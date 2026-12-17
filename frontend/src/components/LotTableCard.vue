@@ -148,14 +148,18 @@ function selectFilter(filterKey) {
       >
         <div class="flex items-center gap-2">
           <span class="inline-block h-4 w-4 rounded border-l-4 border-[#ba1a1a] bg-[#ffdad6]" />
-          <span>Còn ≤ 3 ngày (Khẩn cấp)</span>
+          <span>Đã quá hạn (gỡ khỏi kệ)</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="inline-block h-4 w-4 rounded border-l-4 border-[#d97706] bg-[#fef3c7]" />
+          <span class="inline-block h-4 w-4 rounded border-l-4 border-[#ea580c] bg-[#ffedd5]" />
+          <span>Còn 0–3 ngày (Khẩn cấp)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-4 w-4 rounded border-l-4 border-[#eab308] bg-[#fef9c3]" />
           <span>Còn 4–7 ngày (Sắp hết hạn)</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="inline-block h-4 w-4 rounded border border-[#c8d8ce] bg-white" />
+          <span class="inline-block h-4 w-4 rounded border-l-4 border-[#3d7a5c] bg-[#dcefe4]" />
           <span>Còn &gt; 7 ngày (An toàn)</span>
         </div>
         <div
@@ -272,18 +276,18 @@ function selectFilter(filterKey) {
             :key="lot.id"
             :data-expiry-status="lot.expiry_status"
             :data-sku="lot.sku"
-            :class="['transition-colors', getExpiryPresentation(lot.expiry_status).rowClass]"
+            :class="['transition-colors', getExpiryPresentation(lot.expiry_status, lot.days_remaining).rowClass]"
           >
             <td
               :class="[
                 'whitespace-nowrap px-6 py-3.5 align-middle',
-                getExpiryPresentation(lot.expiry_status).firstCellClass,
+                getExpiryPresentation(lot.expiry_status, lot.days_remaining).firstCellClass,
               ]"
             >
               <div
                 :class="[
                   'font-[\'Plus_Jakarta_Sans\',system-ui,sans-serif] text-xs font-semibold',
-                  getExpiryPresentation(lot.expiry_status).skuClass,
+                  getExpiryPresentation(lot.expiry_status, lot.days_remaining).skuClass,
                 ]"
               >
                 {{ lot.sku }}
@@ -291,7 +295,7 @@ function selectFilter(filterKey) {
               <div
                 :class="[
                   'mt-0.5 text-[11px] tabular-nums',
-                  getExpiryPresentation(lot.expiry_status).lotCodeClass,
+                  getExpiryPresentation(lot.expiry_status, lot.days_remaining).lotCodeClass,
                 ]"
               >
                 {{ lot.lot_code }}
@@ -302,7 +306,7 @@ function selectFilter(filterKey) {
               <div
                 :class="[
                   'text-sm',
-                  getExpiryPresentation(lot.expiry_status).nameClass,
+                  getExpiryPresentation(lot.expiry_status, lot.days_remaining).nameClass,
                 ]"
               >
                 {{ lot.product_name || "Chưa cập nhật tên" }}
@@ -311,7 +315,7 @@ function selectFilter(filterKey) {
                 v-if="lot.unit"
                 :class="[
                   'mt-0.5 text-xs',
-                  getExpiryPresentation(lot.expiry_status).metaClass,
+                  getExpiryPresentation(lot.expiry_status, lot.days_remaining).metaClass,
                 ]"
               >
                 {{ lot.unit }}
@@ -321,7 +325,7 @@ function selectFilter(filterKey) {
             <td
               :class="[
                 'whitespace-nowrap px-4 py-3.5 text-right text-sm tabular-nums align-middle',
-                getExpiryPresentation(lot.expiry_status).numberClass,
+                getExpiryPresentation(lot.expiry_status, lot.days_remaining).numberClass,
               ]"
             >
               {{ lot.quantity }}
@@ -330,7 +334,7 @@ function selectFilter(filterKey) {
             <td
               :class="[
                 'whitespace-nowrap px-4 py-3.5 text-sm tabular-nums align-middle',
-                getExpiryPresentation(lot.expiry_status).numberClass,
+                getExpiryPresentation(lot.expiry_status, lot.days_remaining).numberClass,
               ]"
             >
               {{ formatDateVi(lot.expires_at) }}
@@ -339,7 +343,7 @@ function selectFilter(filterKey) {
             <td
               :class="[
                 'whitespace-nowrap px-4 py-3.5 font-[\'Plus_Jakarta_Sans\',system-ui,sans-serif] text-xs tabular-nums align-middle',
-                getExpiryPresentation(lot.expiry_status).daysClass,
+                getExpiryPresentation(lot.expiry_status, lot.days_remaining).daysClass,
               ]"
             >
               {{ formatDaysRemaining(lot.days_remaining, lot.expiry_status) }}
@@ -349,10 +353,10 @@ function selectFilter(filterKey) {
               <span
                 :class="[
                   'inline-flex items-center rounded-full px-3 py-1 font-[\'Plus_Jakarta_Sans\',system-ui,sans-serif] text-[11px] font-semibold',
-                  getExpiryPresentation(lot.expiry_status).badgeClass,
+                  getExpiryPresentation(lot.expiry_status, lot.days_remaining).badgeClass,
                 ]"
               >
-                {{ getExpiryPresentation(lot.expiry_status).badgeLabel }}
+                {{ getExpiryPresentation(lot.expiry_status, lot.days_remaining).badgeLabel }}
               </span>
             </td>
           </tr>

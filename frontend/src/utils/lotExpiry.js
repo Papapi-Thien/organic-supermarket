@@ -30,8 +30,14 @@ export function formatDaysRemaining(daysRemaining, expiryStatus) {
   return `Còn ${daysRemaining} ngày`;
 }
 
-export function getExpiryPresentation(expiryStatus) {
-  if (expiryStatus === "urgent") {
+export function getExpiryPresentation(expiryStatus, daysRemaining) {
+  // Lô đã quá hạn nhưng còn hàng: máy chủ vẫn xếp vào nhóm "urgent",
+  // nhưng tô màu đỏ riêng để phân biệt với lô còn 0–3 ngày (màu cam).
+  if (
+    expiryStatus === "urgent" &&
+    typeof daysRemaining === "number" &&
+    daysRemaining < 0
+  ) {
     return {
       rowClass: "bg-[#ffdad6] border-b border-b-[#e4ede7]",
       firstCellClass: "border-l-4 border-l-[#ba1a1a]",
@@ -42,21 +48,37 @@ export function getExpiryPresentation(expiryStatus) {
       numberClass: "text-[#93000a]",
       daysClass: "text-[#93000a] font-semibold",
       badgeClass: "bg-[#ba1a1a] text-white",
-      badgeLabel: "Khẩn cấp · ≤ 3 ngày",
+      badgeLabel: "Đã quá hạn",
     };
   }
 
+  if (expiryStatus === "urgent") {
+    return {
+      rowClass: "bg-[#ffedd5] border-b border-b-[#e4ede7]",
+      firstCellClass: "border-l-4 border-l-[#ea580c]",
+      skuClass: "text-[#9a3412]",
+      lotCodeClass: "text-[#9a3412]/75",
+      nameClass: "text-[#7c2d12] font-medium",
+      metaClass: "text-[#9a3412]/80",
+      numberClass: "text-[#7c2d12]",
+      daysClass: "text-[#9a3412] font-semibold",
+      badgeClass: "bg-[#ea580c] text-white",
+      badgeLabel: "Khẩn cấp · 0–3 ngày",
+    };
+  }
+
+  // Vàng hẳn (thay vì hổ phách) để không lẫn với màu cam của nhóm Khẩn cấp
   if (expiryStatus === "warning") {
     return {
-      rowClass: "bg-[#fef3c7] border-b border-b-[#e4ede7]",
-      firstCellClass: "border-l-4 border-l-[#d97706]",
-      skuClass: "text-[#78350f]",
-      lotCodeClass: "text-[#78350f]/75",
-      nameClass: "text-[#451a03] font-medium",
-      metaClass: "text-[#78350f]/80",
-      numberClass: "text-[#451a03]",
-      daysClass: "text-[#78350f] font-semibold",
-      badgeClass: "bg-[#b45309] text-white",
+      rowClass: "bg-[#fef9c3] border-b border-b-[#e4ede7]",
+      firstCellClass: "border-l-4 border-l-[#eab308]",
+      skuClass: "text-[#713f12]",
+      lotCodeClass: "text-[#713f12]/75",
+      nameClass: "text-[#422006] font-medium",
+      metaClass: "text-[#713f12]/80",
+      numberClass: "text-[#422006]",
+      daysClass: "text-[#713f12] font-semibold",
+      badgeClass: "bg-[#facc15] text-[#422006]",
       badgeLabel: "Sắp hết hạn · 4–7 ngày",
     };
   }
@@ -76,17 +98,17 @@ export function getExpiryPresentation(expiryStatus) {
     };
   }
 
+  // Xanh lá cùng tông màu logo AUAU Food (#204835), pha nhạt cho nền hàng
   return {
-    rowClass:
-      "bg-white hover:bg-[#f3f7f4] border-b border-b-[#e4ede7]",
-    firstCellClass: "border-l-4 border-l-transparent",
+    rowClass: "bg-[#dcefe4] border-b border-b-[#e4ede7]",
+    firstCellClass: "border-l-4 border-l-[#3d7a5c]",
     skuClass: "text-[#17261e]",
-    lotCodeClass: "text-[#5b7467]",
+    lotCodeClass: "text-[#204835]/75",
     nameClass: "text-[#17261e]",
-    metaClass: "text-[#476053]",
+    metaClass: "text-[#204835]/80",
     numberClass: "text-[#17261e]",
-    daysClass: "text-[#476053]",
-    badgeClass: "bg-[#e8f0eb] text-[#204835]",
+    daysClass: "text-[#204835]",
+    badgeClass: "bg-[#204835] text-white",
     badgeLabel: "An toàn",
   };
 }

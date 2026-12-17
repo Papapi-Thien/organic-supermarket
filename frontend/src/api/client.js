@@ -341,6 +341,86 @@ export function importInventoryCsv(file) {
   });
 }
 
+// Tải tệp (CSV) kèm token đăng nhập; apiRequest chỉ đọc JSON nên cần hàm riêng.
+async function downloadFile(path, filename) {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    const missingUrlError = new Error(
+      "Chưa cấu hình địa chỉ máy chủ API. Vui lòng kiểm tra biến VITE_API_BASE_URL trong tệp cấu hình môi trường."
+    );
+    missingUrlError.status = 0;
+    throw missingUrlError;
+  }
+
+  const token = getAuthToken();
+  const headers = { Accept: "text/csv" };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  let response;
+  try {
+    response = await globalThis.fetch(`${baseUrl}${path}`, { method: "GET", headers });
+  } catch (cause) {
+    const networkError = new Error(mapHttpErrorToVietnamese(0, null), { cause });
+    networkError.status = 0;
+    throw networkError;
+  }
+
+  if (!response.ok) {
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
+    const message = mapHttpErrorToVietnamese(response.status, payload);
+    if (response.status === 401) {
+      clearAuthSession();
+      if (typeof unauthorizedHandler === "function") {
+        unauthorizedHandler({ redirectTo: AUTH_EXPIRED_REDIRECT_PATH, message });
+      }
+    }
+    const httpError = new Error(message);
+    httpError.status = response.status;
+    throw httpError;
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  // Trì hoãn thu hồi blob URL để Safari kịp đọc xong dữ liệu trước khi giải phóng
+  globalThis.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
+
+function todayStamp(serverToday) {
+  if (typeof serverToday === "string" && /^\d{4}-\d{2}-\d{2}$/.test(serverToday)) {
+    return serverToday;
+  }
+  const now = new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+export function exportStockCsv(serverToday = "") {
+  return downloadFile(
+    "/api/v1/inventory/export/stock",
+    `ton-kho-theo-sku-${todayStamp(serverToday)}.csv`
+  );
+}
+
+export function exportNearExpiryCsv(serverToday = "") {
+  return downloadFile(
+    "/api/v1/inventory/export/near-expiry",
+    `lo-can-date-${todayStamp(serverToday)}.csv`
+  );
+}
+
 // ---------- Đăng nhập, phân quyền, quản lý nhân viên ----------
 
 function jsonBody(payload) {
