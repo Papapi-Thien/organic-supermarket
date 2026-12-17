@@ -36,7 +36,12 @@ class Settings(BaseSettings):
     DB_MAX_OVERFLOW: int = Field(default=5, ge=0)
     JWT_SECRET: str = Field(default=DEFAULT_DEV_JWT_SECRET, repr=False)
     JWT_ALGORITHM: str = "HS256"
-    JWT_EXPIRE_MINUTES: int = Field(default=60, ge=1)
+    SESSION_IDLE_MINUTES: int = Field(default=180, ge=1)
+    SESSION_ABSOLUTE_HOURS: int = Field(default=12, ge=1)
+    SESSION_TOUCH_INTERVAL_SECONDS: int = Field(default=60, ge=0)
+    PASSWORD_RESET_EXPIRE_MINUTES: int = Field(default=30, ge=1)
+    PASSWORD_RESET_MIN_INTERVAL_SECONDS: int = Field(default=60, ge=0)
+    FRONTEND_BASE_URL: str = "http://localhost:5173"
     SCHEDULER_ENABLED: bool = False
     APP_TIMEZONE: str = "Asia/Ho_Chi_Minh"
     ALERT_CRON_HOUR: int = Field(default=7, ge=0, le=23)

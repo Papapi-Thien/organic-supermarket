@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import Settings, get_settings
-from app.routers import health, lots
+from app.routers import auth, catalog, health, lots, users
 from app.scheduler import shutdown_scheduler, start_scheduler
 
 _FIELD_LABELS_VI: dict[str, str] = {
@@ -21,6 +21,14 @@ _FIELD_LABELS_VI: dict[str, str] = {
     "expires_at": "Ngày hết hạn",
     "status": "Bộ lọc trạng thái",
     "search": "Từ khóa tìm kiếm",
+    "category": "Nhóm hàng",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "full_name": "Họ và tên",
+    "current_password": "Mật khẩu hiện tại",
+    "new_password": "Mật khẩu mới",
+    "token": "Mã đặt lại mật khẩu",
+    "is_active": "Trạng thái tài khoản",
 }
 
 
@@ -38,6 +46,10 @@ def _translate_validation_error(err: dict[str, Any]) -> dict[str, Any]:
         msg = f"{field_label} phải là số nguyên hợp lệ."
     elif err_type in {"date_from_datetime_parsing", "date_parsing", "date_type"}:
         msg = f"{field_label} không hợp lệ, vui lòng dùng định dạng YYYY-MM-DD."
+    elif err_type in {"string_too_short", "string_too_long"}:
+        msg = f"{field_label} chưa hợp lệ về độ dài."
+    elif err_type == "bool_parsing" or err_type == "bool_type":
+        msg = f"{field_label} phải là giá trị đúng hoặc sai."
     elif err_type == "string_type":
         msg = f"{field_label} phải là chuỗi ký tự hợp lệ."
     elif err_type == "literal_error":
@@ -106,6 +118,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     application.include_router(health.router, prefix=s.API_V1_PREFIX)
     application.include_router(lots.router, prefix=s.API_V1_PREFIX)
+    application.include_router(catalog.router, prefix=s.API_V1_PREFIX)
+    application.include_router(auth.router, prefix=s.API_V1_PREFIX)
+    application.include_router(users.router, prefix=s.API_V1_PREFIX)
     return application
 
 

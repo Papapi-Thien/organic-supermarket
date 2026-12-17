@@ -165,6 +165,8 @@ sequenceDiagram
 
 ```mermaid
 erDiagram
+    users ||--o{ user_sessions : "logs in (sid)"
+    users ||--o{ password_reset_tokens : "requests reset"
     users ||--o{ orders : "places (customer_id)"
     users ||--o{ suggestions : "creates / reviews"
     users ||--o{ feedback : "submits"
@@ -189,6 +191,24 @@ erDiagram
         varchar full_name
         varchar role "owner | staff | customer"
         boolean is_active
+        timestamptz created_at
+    }
+
+    user_sessions {
+        uuid id PK "sid trong JWT"
+        int user_id FK
+        timestamptz created_at "trần tuyệt đối 12 giờ"
+        timestamptz last_seen_at "quá 3 giờ không thao tác thì hết hạn"
+        timestamptz revoked_at
+        varchar user_agent
+    }
+
+    password_reset_tokens {
+        int id PK
+        int user_id FK
+        varchar token_hash UK "SHA-256, không lưu mã gốc"
+        timestamptz expires_at "+30 phút"
+        timestamptz used_at "dùng một lần"
         timestamptz created_at
     }
 

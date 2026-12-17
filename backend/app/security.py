@@ -49,17 +49,20 @@ def create_access_token(
     role: RoleLiteral,
     expires_minutes: int | None = None,
     settings: Settings | None = None,
+    sid: str | None = None,
 ) -> str:
-    """Tạo JWT chứa định danh người dùng, vai trò và thời điểm hết hạn."""
+    """Tạo JWT chứa định danh người dùng, mã phiên, vai trò và thời điểm hết hạn tối đa."""
     s = settings if settings is not None else get_settings()
     if expires_minutes is None:
-        expires_minutes = s.JWT_EXPIRE_MINUTES
+        expires_minutes = s.SESSION_ABSOLUTE_HOURS * 60
     expire_at = datetime.now(timezone.utc) + timedelta(minutes=expires_minutes)
-    payload = {
+    payload: dict[str, object] = {
         "sub": subject,
         "role": role,
         "exp": int(expire_at.timestamp()),
     }
+    if sid is not None:
+        payload["sid"] = sid
     return jwt.encode(payload, s.JWT_SECRET, algorithm=s.JWT_ALGORITHM)
 
 

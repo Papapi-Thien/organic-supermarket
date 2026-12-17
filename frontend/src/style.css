@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-[#204835] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#183728] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-[#dce7e0] bg-white px-4 py-2.5 text-sm font-semibold text-[#204835] transition hover:bg-[#e8f0eb] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-lg bg-[#ba1a1a] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#93000a] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .link-action {
+    @apply text-sm font-semibold text-[#204835] underline;
+  }
+  .page-kicker {
+    @apply font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-xs font-semibold uppercase tracking-wider text-[#204835];
+  }
+  .page-title {
+    @apply font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-3xl font-semibold tracking-tight;
+  }
+}

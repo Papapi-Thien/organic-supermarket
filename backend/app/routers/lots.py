@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, File, Query, UploadFile, status
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
+from app.auth_deps import CurrentUser, require_active_role
 from app.config import Settings, get_settings
 from app.database import get_inventory_db
+from app.schemas.inventory_import import CsvImportResponse
 from app.schemas.lot import (
     LotCreate,
     LotCreateResponse,
@@ -14,19 +17,23 @@ from app.schemas.lot import (
     LotStatusFilterLiteral,
     ProductOptionListResponse,
 )
+from app.services.inventory_import_service import (
+    CsvImportValidationError,
+    import_inventory_from_csv,
+)
 from app.services.lot_service import create_lot, list_lots, list_product_options
 
 router = APIRouter(tags=["lots"])
 
 
-# Lưu ý phân quyền: ở Phân hệ 1 chưa có màn hình /login và bảng users.
-# Khi sang phần xác thực JWT, gắn Depends(require_role("owner", "staff")) vào các route quản trị lô.
+# Phân quyền: chỉ chủ và nhân viên được xem hoặc nhập lô; danh mục sản phẩm rút gọn vẫn công khai.
 
 
 @router.get("/lots", response_model=LotListResponse)
 def get_lots_endpoint(
     search: str | None = Query(default=None, max_length=100),
     lot_status: LotStatusFilterLiteral = Query(default="all", alias="status"),
+    _user: CurrentUser = Depends(require_active_role("owner", "staff")),
     db: Session = Depends(get_inventory_db),
     settings: Settings = Depends(get_settings),
 ) -> LotListResponse:
@@ -43,6 +50,7 @@ def get_lots_endpoint(
 @router.post("/lots", response_model=LotCreateResponse, status_code=status.HTTP_201_CREATED)
 def create_lot_endpoint(
     payload: LotCreate,
+    _user: CurrentUser = Depends(require_active_role("owner", "staff")),
     db: Session = Depends(get_inventory_db),
     settings: Settings = Depends(get_settings),
 ) -> LotCreateResponse:
@@ -62,3 +70,28 @@ def get_product_options_endpoint(
     """Lấy danh mục SKU rút gọn để gợi ý tự hoàn thành khi nhập lô hàng."""
     items = list_product_options(db=db)
     return ProductOptionListResponse(data=items)
+
+
+@router.post("/inventory/import-csv", response_model=CsvImportResponse)
+def import_inventory_csv_endpoint(
+    file: UploadFile = File(...),
+    _user: CurrentUser = Depends(require_active_role("owner", "staff")),
+    db: Session = Depends(get_inventory_db),
+) -> CsvImportResponse | JSONResponse:
+    """Nhập nhanh danh mục SKU (và lô hàng nếu có) từ tệp CSV theo cơ chế all-or-nothing."""
+    raw_bytes = file.file.read()
+    try:
+        summary = import_inventory_from_csv(
+            db=db,
+            raw_bytes=raw_bytes,
+            filename=file.filename,
+        )
+    except CsvImportValidationError as exc:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "detail": exc.message,
+                "errors": [err.model_dump() for err in exc.errors],
+            },
+        )
+    return CsvImportResponse(data=summary)

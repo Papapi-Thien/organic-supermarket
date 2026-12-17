@@ -72,6 +72,18 @@ bash scripts/dev.sh
 - **Kiểm tra nhanh trạng thái máy chủ:** `http://127.0.0.1:8000/api/v1/health/live`.
 - Khi muốn dừng cả hai máy chủ, chỉ cần bấm `Ctrl + C` ngay tại cửa sổ đang chạy script.
 
+### Đăng nhập khi chạy thử
+
+Ứng dụng yêu cầu đăng nhập. Khi chạy cục bộ (không điền `DATABASE_URL`), hệ thống tự tạo 3 tài khoản mẫu:
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Chủ cửa hàng | `owner@auaufood.vn` | `Owner@12345` |
+| Nhân viên | `staff@auaufood.vn` | `Staff@12345` |
+| Khách hàng | `customer@auaufood.vn` | `Customer@12345` |
+
+Phiên đăng nhập hết hạn sau 3 giờ không thao tác, hoặc tối đa 12 giờ. Khi triển khai thật, tạo chủ cửa hàng đầu tiên bằng lệnh chạy một lần trong thư mục `backend/`: `python -m app.scripts.create_owner`.
+
 ## 4. Bộ dữ liệu mẫu thực hành FEFO và cảnh báo hạn dùng
 
 Tệp `sample-data/organic_inventory_sample.csv` cung cấp sẵn 68 mặt hàng hữu cơ thuộc 6 nhóm hàng quen thuộc (Rau ăn lá, Củ quả hữu cơ, Trái cây theo mùa, Ngũ cốc và Hạt, Sữa hạt và Đồ uống, Gia vị tự nhiên) với nhiều lô hàng khác hạn dùng để bạn thực hành trừ kho FEFO và gửi email cảnh báo sáng sớm. Mỗi buổi học mới, chỉ cần chạy lại `scripts/refresh_sample_dates.py` để dịch toàn bộ ngày nhập và hạn dùng khớp với ngày hiện tại.

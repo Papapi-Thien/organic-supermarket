@@ -508,7 +508,7 @@ def test_jwt_rbac_password_and_settings_rbac_and_guardrails(
     assert verify_password("MatKhauCuaHang2026!", "invalid-bcrypt-format") is False
 
     default_settings = Settings()
-    assert len(Settings.model_fields) == 24
+    assert len(Settings.model_fields) == 29
     assert default_settings.APP_NAME == "organic-store-backend"
     assert default_settings.ENVIRONMENT == "development"
     assert default_settings.APP_TIMEZONE == "Asia/Ho_Chi_Minh"

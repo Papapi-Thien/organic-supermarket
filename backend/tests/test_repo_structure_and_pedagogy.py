@@ -91,7 +91,12 @@ EXPECTED_BACKEND_ENV_KEYS: list[str] = [
     "DB_MAX_OVERFLOW",
     "JWT_SECRET",
     "JWT_ALGORITHM",
-    "JWT_EXPIRE_MINUTES",
+    "SESSION_IDLE_MINUTES",
+    "SESSION_ABSOLUTE_HOURS",
+    "SESSION_TOUCH_INTERVAL_SECONDS",
+    "PASSWORD_RESET_EXPIRE_MINUTES",
+    "PASSWORD_RESET_MIN_INTERVAL_SECONDS",
+    "FRONTEND_BASE_URL",
     "SCHEDULER_ENABLED",
     "APP_TIMEZONE",
     "ALERT_CRON_HOUR",
@@ -113,8 +118,6 @@ FORBIDDEN_CURRICULUM_ENTITIES: set[str] = {
     "orders",
     "order_item",
     "order_items",
-    "user",
-    "users",
     "suggestion",
     "suggestions",
     "feedback",
@@ -211,8 +214,8 @@ def test_readme_and_env_examples_pedagogy() -> None:
 
     be_entries = _parse_env_file_entries(REPO_ROOT / "backend" / ".env.example")
     be_keys = [key for key, _ in be_entries]
-    assert len(be_keys) == 24, f"backend/.env.example phải có đúng 24 khóa, thực tế: {len(be_keys)}"
-    assert len(set(be_keys)) == 24, f"backend/.env.example có khóa bị trùng lặp: {be_keys}"
+    assert len(be_keys) == 29, f"backend/.env.example phải có đúng 29 khóa, thực tế: {len(be_keys)}"
+    assert len(set(be_keys)) == 29, f"backend/.env.example có khóa bị trùng lặp: {be_keys}"
     assert set(be_keys) == set(EXPECTED_BACKEND_ENV_KEYS), (
         f"Danh sách khóa trong backend/.env.example lệch chuẩn: "
         f"{set(be_keys) ^ set(EXPECTED_BACKEND_ENV_KEYS)}"
@@ -239,7 +242,7 @@ def test_curriculum_scope_zero_premature_entities_pedagogy() -> None:
             assert stem_lower not in FORBIDDEN_CURRICULUM_ENTITIES, (
                 f"Phát hiện tệp vượt phạm vi Buổi 2: {item}"
             )
-            assert normalized_view not in FORBIDDEN_CURRICULUM_ENTITIES | {"login"}, (
+            assert normalized_view not in FORBIDDEN_CURRICULUM_ENTITIES, (
                 f"Phát hiện màn hình vượt phạm vi Buổi 2: {item}"
             )
             assert "order_item" not in stem_lower and "order_items" not in stem_lower, (
@@ -284,11 +287,7 @@ def test_curriculum_scope_zero_premature_entities_pedagogy() -> None:
 
     starter_app = create_app()
     route_paths = [getattr(route, "path", "") for route in starter_app.routes]
-    assert "/api/v1/auth/login" not in route_paths, (
-        "Starter Buổi 2 không được mở sẵn endpoint /api/v1/auth/login"
-    )
     for path in route_paths:
-        assert not path.endswith("/auth/login"), f"Phát hiện route login sớm: {path}"
         segments = [
             seg.lower()
             for seg in path.split("/")

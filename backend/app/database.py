@@ -91,6 +91,7 @@ def _ensure_local_dev_database(db_path: Path, timezone_name: str) -> Engine:
     """Khởi tạo bảng và nạp dữ liệu mẫu an toàn đa luồng cho tệp SQLite cục bộ."""
     from app.models import Base  # noqa: PLC0415
     from app.services.seed_service import seed_sample_inventory_if_empty  # noqa: PLC0415
+    from app.services.user_service import seed_sample_users_if_empty  # noqa: PLC0415
 
     resolved_path = db_path.resolve()
     path_key = resolved_path.as_posix()
@@ -109,6 +110,7 @@ def _ensure_local_dev_database(db_path: Path, timezone_name: str) -> Engine:
             Base.metadata.create_all(bind=engine)
             with Session(bind=engine, autoflush=False, autocommit=False) as seed_db:
                 seed_sample_inventory_if_empty(seed_db, timezone_name=timezone_name)
+                seed_sample_users_if_empty(seed_db)
             _initialized_local_db_paths.add(path_key)
             return engine
 

@@ -6,6 +6,7 @@ import hashlib
 import os
 import subprocess
 import sys
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
@@ -16,15 +17,17 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app import database
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.main import create_app
 from app.models import Base, Lot, Product
+from app.security import create_access_token
 from app.services.lot_service import classify_expiry, create_lot, list_lots
 from app.services.seed_service import (
     DEFAULT_SAMPLE_CSV_PATH,
     resolve_store_today,
     seed_sample_inventory_if_empty,
 )
+from tests.auth_helpers import owner_headers
 from tests.conftest import REPO_ROOT
 
 
@@ -49,6 +52,7 @@ def test_edge_1_colour_thresholds_exact_boundaries(tmp_path: Path) -> None:
     app, _engine = _make_isolated_app(tmp_path, "edge1.sqlite3")
     store_today = resolve_store_today("Asia/Ho_Chi_Minh")
     with TestClient(app) as client:
+        client.headers.update(owner_headers(client, _engine))
         for offset, expected_status in (
             (3, "urgent"),
             (4, "warning"),
@@ -100,6 +104,7 @@ def test_edge_2_today_allowed_past_blocked_and_existing_overdue_urgent(tmp_path:
         db.commit()
 
     with TestClient(app) as client:
+        client.headers.update(owner_headers(client, engine))
         today_resp = client.post(
             "/api/v1/lots",
             json={
@@ -169,6 +174,7 @@ def test_edge_3_depleted_near_expiry_not_flagged_urgent_and_sorted_last(tmp_path
         db.commit()
 
     with TestClient(app) as client:
+        client.headers.update(owner_headers(client, engine))
         resp = client.get("/api/v1/lots")
         assert resp.status_code == 200
         data = resp.json()["data"]
@@ -211,6 +217,7 @@ def test_edge_4_double_validation_vietnamese_422_and_db_checks(tmp_path: Path) -
     ]
 
     with TestClient(app) as client:
+        client.headers.update(owner_headers(client, engine))
         for payload in invalid_payloads:
             resp = client.post("/api/v1/lots", json=payload)
             assert resp.status_code == 422, f"Payload không hợp lệ phải trả 422: {payload}"
@@ -278,6 +285,7 @@ def test_edge_5_and_6_multi_lot_fefo_and_known_vs_unknown_sku(tmp_path: Path) ->
         db.commit()
 
     with TestClient(app) as client:
+        client.headers.update(owner_headers(client, engine))
         far_resp = client.post(
             "/api/v1/lots",
             json={
@@ -357,6 +365,15 @@ def test_edge_7_idempotent_seed_thread_safety_timezone_and_db_guards(
     race_app = create_app(Settings(DATABASE_URL="", ENVIRONMENT="development"))
 
     with TestClient(race_app) as client:
+        owner_login = client.post(
+            "/api/v1/auth/login",
+            json={"email": "owner@auaufood.vn", "password": "Owner@12345"},
+        )
+        assert owner_login.status_code == 200
+        client.headers.update(
+            {"Authorization": f"Bearer {owner_login.json()['data']['access_token']}"}
+        )
+
         def call_endpoint(idx: int) -> int:
             path = "/api/v1/lots" if idx % 2 == 0 else "/api/v1/products"
             return client.get(path).status_code
@@ -376,12 +393,21 @@ def test_edge_7_idempotent_seed_thread_safety_timezone_and_db_guards(
             CORS_ORIGINS=["https://app.example.com"],
         )
     )
+    prod_token = create_access_token(
+        "1",
+        "owner",
+        settings=prod_no_db_app.dependency_overrides[get_settings](),
+        sid=str(uuid.uuid4()),
+    )
     with TestClient(prod_no_db_app) as prod_client:
-        prod_resp = prod_client.get("/api/v1/lots")
+        prod_resp = prod_client.get(
+            "/api/v1/lots", headers={"Authorization": f"Bearer {prod_token}"}
+        )
         assert prod_resp.status_code == 503
 
     explicit_empty_app, _explicit_engine = _make_isolated_app(tmp_path, "explicit_empty.sqlite3")
     with TestClient(explicit_empty_app) as explicit_client:
+        explicit_client.headers.update(owner_headers(explicit_client, _explicit_engine))
         explicit_resp = explicit_client.get("/api/v1/lots")
         assert explicit_resp.status_code == 200
         assert explicit_resp.json()["data"]["counts"]["all"] == 0

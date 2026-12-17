@@ -7,7 +7,7 @@ from logging.config import fileConfig
 from pathlib import Path
 
 from alembic import context
-from sqlalchemy import create_engine, pool
+from sqlalchemy import create_engine, inspect, pool, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
@@ -15,7 +15,15 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.config import get_settings  # noqa: E402
 from app.database import normalize_database_url  # noqa: E402
-from app.models import AppMetadata, Base, Lot, Product  # noqa: E402, F401
+from app.models import (  # noqa: E402, F401
+    AppMetadata,
+    Base,
+    Lot,
+    PasswordResetToken,
+    Product,
+    User,
+    UserSession,
+)
 
 OFFLINE_FALLBACK_URL = "postgresql+psycopg://offline:offline@localhost:5432/postgres"
 
@@ -69,6 +77,24 @@ def run_migrations_online() -> None:
     connectable = create_engine(resolved_url, poolclass=pool.NullPool)
     try:
         with connectable.connect() as connection:
+            if connection.dialect.name == "postgresql":
+                if inspect(connection).has_table("alembic_version"):
+                    connection.execute(
+                        text(
+                            "ALTER TABLE alembic_version "
+                            "ALTER COLUMN version_num TYPE VARCHAR(128)"
+                        )
+                    )
+                else:
+                    connection.execute(
+                        text(
+                            "CREATE TABLE alembic_version ("
+                            "version_num VARCHAR(128) NOT NULL, "
+                            "CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num))"
+                        )
+                    )
+                connection.commit()
+
             context.configure(connection=connection, target_metadata=target_metadata)
 
             with context.begin_transaction():

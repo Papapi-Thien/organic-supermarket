@@ -1,12 +1,11 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import { RouterLink, useRoute } from "vue-router";
+import { RouterLink } from "vue-router";
 import { createHealthController } from "../api/client.js";
+import AppHeader from "../components/AppHeader.vue";
 import StatusBadge from "../components/StatusBadge.vue";
 
 const brandLogoUrl = "/auau-food-logo.png";
-
-const route = useRoute();
 
 const healthState = ref({
   status: "loading",
@@ -27,7 +26,6 @@ const statusMessage = computed(() => healthState.value.message);
 const displayApiBaseUrl = computed(
   () => healthState.value.apiBaseUrl || "Chưa cấu hình VITE_API_BASE_URL"
 );
-const isSessionExpiredNotice = computed(() => route.query?.auth === "expired");
 
 function checkHealth() {
   return controller.checkHealth();
@@ -71,36 +69,7 @@ onMounted(() => {
 
 <template>
   <div class="flex min-h-screen flex-col bg-[#f3f7f4] font-['Inter',system-ui,sans-serif] text-[#17261e]">
-    <header class="sticky top-0 z-30 bg-[#204835] text-white shadow-sm">
-      <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <RouterLink
-          to="/"
-          class="flex items-center gap-3"
-        >
-          <img
-            :src="brandLogoUrl"
-            alt="AUAU Food - Authentic Australian wholefood"
-            class="h-10 w-auto object-contain"
-          />
-        </RouterLink>
-
-        <nav class="flex items-center gap-2 text-sm">
-          <RouterLink
-            to="/"
-            aria-current="page"
-            class="rounded-full bg-white/15 px-3.5 py-1.5 font-['Plus_Jakarta_Sans',system-ui,sans-serif] font-semibold text-white"
-          >
-            Trang chủ
-          </RouterLink>
-          <RouterLink
-            to="/lots"
-            class="rounded-full px-3.5 py-1.5 font-['Plus_Jakarta_Sans',system-ui,sans-serif] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
-          >
-            Lô hàng
-          </RouterLink>
-        </nav>
-      </div>
-    </header>
+    <AppHeader />
 
     <main
       data-testid="welcome-screen"
@@ -108,14 +77,6 @@ onMounted(() => {
       class="flex-1 px-4 py-8 sm:px-6 lg:px-8"
     >
       <div class="mx-auto max-w-5xl space-y-6">
-        <div
-          v-if="isSessionExpiredNotice"
-          role="status"
-          class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-        >
-          Phiên đăng nhập trước đó đã hết hạn. Khi học tới phần tài khoản, bạn có thể đăng nhập lại tại màn hình đăng nhập.
-        </div>
-
         <section class="overflow-hidden rounded-2xl border border-[#dce7e0] bg-white shadow-sm">
           <div class="flex flex-col items-start justify-between gap-4 bg-[#204835] px-6 py-6 text-white sm:flex-row sm:items-center sm:px-8">
             <img

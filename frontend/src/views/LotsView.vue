@@ -1,16 +1,15 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { RouterLink } from "vue-router";
 import {
   createLot,
   fetchLots,
   fetchProductOptions,
 } from "../api/client.js";
+import AppHeader from "../components/AppHeader.vue";
+import CsvImportCard from "../components/CsvImportCard.vue";
 import LotFormCard from "../components/LotFormCard.vue";
 import LotTableCard from "../components/LotTableCard.vue";
 import { formatDateVi } from "../utils/lotExpiry.js";
-
-const brandLogoUrl = "/auau-food-logo.png";
 
 const items = ref([]);
 const counts = ref({
@@ -128,6 +127,10 @@ async function handleCreateLot(payload) {
   }
 }
 
+async function handleCsvImported() {
+  await Promise.allSettled([loadLots(), loadProductOptions()]);
+}
+
 onMounted(async () => {
   await Promise.allSettled([loadLots(), loadProductOptions()]);
 });
@@ -144,62 +147,7 @@ onBeforeUnmount(() => {
     data-testid="lots-screen"
     class="flex min-h-screen flex-col bg-[#f3f7f4] font-['Inter',system-ui,sans-serif] text-[#17261e]"
   >
-    <header class="sticky top-0 z-30 bg-[#204835] text-white shadow-sm">
-      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
-        <div class="flex items-center gap-3">
-          <RouterLink
-            to="/"
-            class="flex items-center gap-3"
-          >
-            <img
-              :src="brandLogoUrl"
-              alt="AUAU Food - Authentic Australian wholefood"
-              class="h-10 w-auto object-contain"
-            />
-            <span class="hidden border-l border-white/25 pl-3 font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-xs font-medium tracking-wide text-white/85 sm:inline">
-              Quản lý kho
-            </span>
-          </RouterLink>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <nav class="flex items-center gap-2 text-sm">
-            <RouterLink
-              to="/"
-              class="rounded-full px-3.5 py-1.5 font-['Plus_Jakarta_Sans',system-ui,sans-serif] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
-            >
-              Trang chủ
-            </RouterLink>
-            <RouterLink
-              to="/lots"
-              aria-current="page"
-              class="rounded-full bg-white/15 px-3.5 py-1.5 font-['Plus_Jakarta_Sans',system-ui,sans-serif] font-semibold text-white"
-            >
-              Lô hàng
-            </RouterLink>
-          </nav>
-
-          <div
-            class="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white"
-            aria-label="Tài khoản quản lý kho AUAU Food"
-          >
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </header>
+    <AppHeader />
 
     <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-7 sm:px-6 lg:px-10">
       <div class="flex flex-col gap-7">
@@ -266,6 +214,8 @@ onBeforeUnmount(() => {
           @submit-lot="handleCreateLot"
           @clear-error="formError = ''"
         />
+
+        <CsvImportCard @imported="handleCsvImported" />
 
         <LotTableCard
           :items="items"

@@ -131,7 +131,8 @@ export function mapHttpErrorToVietnamese(status, payload = null) {
   if (numericStatus === 400 || numericStatus === 422) {
     const detail = extractPayloadMessage(payload);
     if (detail) {
-      return `Dữ liệu chưa hợp lệ: ${detail}`;
+      // Giữ nguyên câu tiếng Việt do máy chủ trả về để người dùng biết cần sửa gì
+      return detail;
     }
     return "Thông tin gửi lên chưa hợp lệ. Vui lòng kiểm tra lại dữ liệu vừa nhập.";
   }
@@ -210,14 +211,15 @@ export async function apiRequest(path, options = {}) {
     ? String(path)
     : `/${String(path || "")}`;
   const url = `${baseUrl}${normalizedPath}`;
+  const { skipAuthRedirect = false, ...fetchOptions } = options;
   const token = getAuthToken();
-  const headers = buildHeaders(options.headers, options.body, token);
+  const headers = buildHeaders(fetchOptions.headers, fetchOptions.body, token);
 
   let response;
   try {
     response = await globalThis.fetch(url, {
-      ...options,
-      method: options.method || "GET",
+      ...fetchOptions,
+      method: fetchOptions.method || "GET",
       headers,
     });
   } catch (cause) {
@@ -250,6 +252,15 @@ export async function apiRequest(path, options = {}) {
 
   if (!isSuccess) {
     const message = mapHttpErrorToVietnamese(status, payload);
+
+    if (status === 401 && skipAuthRedirect) {
+      // Đăng nhập, đăng ký, quên mật khẩu...: 401 ở đây là lỗi nhập liệu, không phải hết phiên
+      const serverMessage = extractPayloadMessage(payload);
+      const inputError = new Error(serverMessage || message);
+      inputError.status = 401;
+      inputError.payload = payload;
+      throw inputError;
+    }
 
     if (status === 401) {
       clearAuthSession();
@@ -293,6 +304,19 @@ export function fetchLots({ search = "", status = "all" } = {}) {
   return apiRequest(path, { method: "GET" });
 }
 
+export function fetchCatalog({ search = "", category = "" } = {}) {
+  const params = new URLSearchParams();
+  const trimmedSearch = typeof search === "string" ? search.trim() : "";
+  if (trimmedSearch) {
+    params.set("search", trimmedSearch);
+  }
+  if (category) {
+    params.set("category", category);
+  }
+  const query = params.toString();
+  return apiRequest(query ? `/api/v1/catalog?${query}` : "/api/v1/catalog", { method: "GET" });
+}
+
 export function createLot({ sku, quantity, expires_at }) {
   return apiRequest("/api/v1/lots", {
     method: "POST",
@@ -306,6 +330,114 @@ export function createLot({ sku, quantity, expires_at }) {
 
 export function fetchProductOptions() {
   return apiRequest("/api/v1/products", { method: "GET" });
+}
+
+export function importInventoryCsv(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  return apiRequest("/api/v1/inventory/import-csv", {
+    method: "POST",
+    body: formData,
+  });
+}
+
+// ---------- Đăng nhập, phân quyền, quản lý nhân viên ----------
+
+function jsonBody(payload) {
+  return JSON.stringify(payload);
+}
+
+export function login({ email, password }) {
+  return apiRequest("/api/v1/auth/login", {
+    method: "POST",
+    body: jsonBody({ email, password }),
+    skipAuthRedirect: true,
+  });
+}
+
+export function logout() {
+  return apiRequest("/api/v1/auth/logout", {
+    method: "POST",
+    skipAuthRedirect: true,
+  });
+}
+
+export function fetchMe({ skipAuthRedirect = false } = {}) {
+  return apiRequest("/api/v1/auth/me", { method: "GET", skipAuthRedirect });
+}
+
+export function register({ full_name, email, password }) {
+  return apiRequest("/api/v1/auth/register", {
+    method: "POST",
+    body: jsonBody({ full_name, email, password }),
+    skipAuthRedirect: true,
+  });
+}
+
+export function forgotPassword({ email }) {
+  return apiRequest("/api/v1/auth/forgot-password", {
+    method: "POST",
+    body: jsonBody({ email }),
+    skipAuthRedirect: true,
+  });
+}
+
+export function resetPassword({ token, new_password }) {
+  return apiRequest("/api/v1/auth/reset-password", {
+    method: "POST",
+    body: jsonBody({ token, new_password }),
+    skipAuthRedirect: true,
+  });
+}
+
+export function changePassword({ current_password, new_password }) {
+  return apiRequest("/api/v1/auth/change-password", {
+    method: "POST",
+    body: jsonBody({ current_password, new_password }),
+    skipAuthRedirect: true,
+  });
+}
+
+export function fetchStaff() {
+  return apiRequest("/api/v1/users/staff", { method: "GET" });
+}
+
+export function createStaff({ full_name, email, password }) {
+  return apiRequest("/api/v1/users/staff", {
+    method: "POST",
+    body: jsonBody({ full_name, email, password }),
+  });
+}
+
+export function setUserActive(userId, isActive) {
+  return apiRequest(`/api/v1/users/${encodeURIComponent(userId)}/active`, {
+    method: "PATCH",
+    body: jsonBody({ is_active: Boolean(isActive) }),
+  });
+}
+
+// Gom lỗi 422 của máy chủ theo tên trường (phần tử cuối của loc) để hiện dưới ô nhập tương ứng.
+export function getFieldErrors(error) {
+  const result = {};
+  const detail = error?.payload?.detail;
+  if (error?.status !== 422 || !Array.isArray(detail)) {
+    return result;
+  }
+  for (const entry of detail) {
+    if (!entry || typeof entry.msg !== "string") {
+      continue;
+    }
+    const loc = Array.isArray(entry.loc) ? entry.loc : [];
+    const field = loc.length > 0 ? String(loc[loc.length - 1]) : "";
+    if (!field || field === "body" || result[field]) {
+      continue;
+    }
+    const cleaned = entry.msg.replace(/^Value error,\s*/i, "").trim();
+    result[field] = VIETNAMESE_CHAR_PATTERN.test(cleaned)
+      ? cleaned
+      : "Thông tin này chưa hợp lệ.";
+  }
+  return result;
 }
 
 function toFriendlyProbeErrorMessage(error) {
